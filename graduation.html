@@ -64,7 +64,7 @@ background:linear-gradient(90deg,#2b3a67cc 0%,#7a4a7e66 55%,transparent 100%),ur
 <button class="btn" onclick="show('mine')">🌸 掛上我的祝福卡</button>
 <button class="btn" style="background:#ffffff33;border:2px solid #ffd98a" onclick="openGuide()">參觀指南</button></div>
 
-<div class="card blue"><b class="big" id="themeTitle">本週主題：感謝週</b><br><span id="themeDesc">謝謝陪你長大的每一個人。</span>越新的留言越上面唷。</div>
+<div class="card blue"><b class="big" id="themeTitle">本週主題：感謝週</b><br><span id="themeDesc">謝謝陪你長大的每一個人。</span>最新發布的留言會置頂唷。</div>
 <div class="card" style="text-align:center"><div id="weekTabs" class="row"></div><p id="weekNote"></p></div><div class="card"><div class="cloud" id="cloud"></div></div>
 <div class="card green" id="progress"></div><div class="card"><b class="big">🌳 班級留言樹</b><p>每片葉子是一則已派送的祝福，留言越多，樹越茂盛。</p><div id="tree" class="grid"></div></div>
 </section>
@@ -120,7 +120,7 @@ background:linear-gradient(90deg,#2b3a67cc 0%,#7a4a7e66 55%,transparent 100%),ur
 <li>實測階段暫不分班，所有單一簽入成功的老師可看全部留言；正式上線老師只看自己班上的待審核留言（首次登入先確認自己帶的班級）。</li>
 <li>所有在校生留言都由收留言的畢業班導師審核（待討論確認）：因為畢業班導師比較了解自己班孩子的特質，較能判斷留言適不適合這位畢業生；送出孩子班級導師不了解收件畢業生，難以判斷。</li></ul></div>
 <div class="card"><b class="big">🏠 首頁留言牆</b><ul>
-<li>首頁顯示已通過留言，越新越上面。</li>
+<li>首頁留言牆依發布時間排序，最新發布的留言置頂（發布時間＝老師審核通過、派送上牆的時間）。</li>
 <li>留言卡格式：「親愛的60502 小怡」→ 內文縮排 → 右下角留言者小名；留言者只顯示小名、不顯示班級座號，保留私密與神秘感。</li>
 <li>留言貼條隨字數放大；每則留言最多 120 字。</li>
 <li>畫面配合載具自動調整寬度，不浪費左右邊界。</li>
@@ -243,7 +243,7 @@ function render(){syncLoginBtn();
  document.getElementById('nav-capsule').style.display=(me&&me.type==='在校生')?'none':'';
  document.getElementById('nav-devinfo').style.display=teacher?'':'none';
  if(me&&me.type==='在校生'&&!document.getElementById('capsule').classList.contains('hidden'))show('mine');
- const approved=messages.filter(m=>m.status==='approved'&&(m.week||1)===viewWeek).sort((a,b)=>b.time-a.time);
+ const approved=messages.filter(m=>m.status==='approved'&&(m.week||1)===viewWeek).sort((a,b)=>(b.publishedAt||b.time)-(a.publishedAt||a.time));
  document.getElementById('cloud').innerHTML=approved.map(m=>{const f=findP(m.from),t=findP(m.to);
   const len=[...String(m.text||'')].length;
   const basis=Math.min(640,260+len*4),fs=19+Math.min(6,Math.floor(len/18));
@@ -295,8 +295,8 @@ function sendMsg(){const to=selTo;const text=document.getElementById('msg').valu
  document.getElementById('msg').value='';updateMsgCount();save();render();alert('送出了，老師審核後就會派送 🌼');}
 function approveChecked(){const chks=[...document.querySelectorAll('.approveChk:checked')];
  if(!chks.length)return alert('先勾選要核可的留言唷');
- chks.forEach(c=>messages[+c.value].status='approved');save();render();alert('已一鍵通過 '+chks.length+' 則 🌼');}
-function review(i,st){messages[i].status=st;save();render();}
+ chks.forEach((c,i)=>{messages[+c.value].status='approved';messages[+c.value].publishedAt=Date.now()+i;});save();render();alert('已一鍵通過 '+chks.length+' 則 🌼');}
+function review(i,st){messages[i].status=st;if(st==='approved')messages[i].publishedAt=Date.now();save();render();}
 async function toggleRec(){
  const btn=document.getElementById('recBtn');
  if(recorder&&recorder.state==='recording'){recorder.stop();return;}
