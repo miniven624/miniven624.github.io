@@ -109,8 +109,8 @@ if(!localStorage.getItem('gw_seeded')){
  const texts=['謝謝你陪我一起長大','祝你國中生活順順利利','記得我們一起大笑的日子','你是最棒的夥伴','希望你每天都開開心心','謝謝你曾經幫過我','畢業快樂，未來加油','願你的夢想慢慢開花','謝謝你讓教室充滿笑聲','祝福你遇到更多好朋友'];
  students.forEach((st,i)=>{const to=roster[(i*7)%roster.length];
   if(!messages.some(m=>m.from===st.id))messages.push({from:st.id,to:to.id,text:texts[i%texts.length],likes:i%4,status:'approved',week:(i%4)+1,time:Date.now()-i*600000});});
- localStorage.setItem('gw_seeded','1');save();}
-messages.forEach((m,i)=>{if(!m.week)m.week=(i%4)+1;});save();
+ localStorage.setItem('gw_seeded','1');localStorage.setItem('gw_msgs2',JSON.stringify(messages));}
+messages.forEach((m,i)=>{if(!m.week)m.week=(i%4)+1;});localStorage.setItem('gw_msgs2',JSON.stringify(messages));
 const THEMES=[{name:'感謝週',icon:'🌸',title:'如果祝福會開花，你想把哪一句話掛上樹？',desc:'謝謝陪你長大的每一個人。',img:'graduation-scene.webp'},
 {name:'回憶週',icon:'📖',title:'翻開紀念冊，哪一頁最難忘？',desc:'分享小學六年最珍貴的回憶。',img:'scene-memory.webp'},
 {name:'祝福週',icon:'🕊️',title:'把祝福摺成紙飛機，飛向未來。',desc:'送給畢業生走向國中的祝福。',img:'scene-blessing.webp'},
