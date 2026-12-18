@@ -33,9 +33,9 @@ main,#devinfo{width:100%;max-width:none;margin:0;padding:8px clamp(8px,1.2vw,18p
 .framePick .pickName{font-weight:800;color:#e75480}
 @media(max-width:640px){.bubble.frameCard{padding-left:76px}.mascot{height:104px}.mascot.mini{height:64px}}
 @media(max-width:640px){body{font-size:18px}nav button{flex:1 1 40%;padding:12px 8px;font-size:18px}.hero{padding:28px 18px}.hero h2{font-size:31px}.bubble{flex-basis:100%!important}select,textarea{font-size:17px;padding:11px}}
-.bubble:nth-child(3n){background:linear-gradient(135deg,#eaf4ff,#d6ecff);animation-delay:.6s}
-.bubble:nth-child(4n){background:linear-gradient(135deg,#eafff1,#d2f7df);animation-delay:1.2s}
-.bubble:nth-child(5n){background:linear-gradient(135deg,#fff7e0,#ffeec2);animation-delay:1.8s}
+.bubble:nth-child(3n){animation-delay:.6s}
+.bubble:nth-child(4n){animation-delay:1.2s}
+.bubble:nth-child(5n){animation-delay:1.8s}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .big{font-size:27px}.pink{background:linear-gradient(135deg,#ffe3ee,#ffd0e2)}.green{background:linear-gradient(135deg,#e2f7e8,#c9f2d6)}.blue{background:linear-gradient(135deg,#e3f0ff,#cfe6ff)}
 select,textarea{width:100%;font-size:19px;padding:13px;border-radius:14px;border:2px solid #ffd0e2;box-sizing:border-box;margin:8px 0;background:#fff}
@@ -184,7 +184,7 @@ const FRAMES=[{name:'🌸 粉紅櫻花框'},{name:'🩵 天空藍框'},{name:'�
 let selFrame=1;
 function mascotHtml(f){if(f===1)return '<img class="mascot" src="mascot-girl.webp" alt="清水學校娃娃">';if(f===2)return '<img class="mascot" src="mascot-boy.webp" alt="清水學校娃娃">';if(f===3)return '<img class="mascot" src="mascot-girl.webp" alt="清水學校娃娃"><img class="mascot mini" src="mascot-boy.webp" alt="">';return '<img class="mascot" src="mascot-boy.webp" alt="清水學校娃娃"><img class="mascot mini" src="mascot-girl.webp" alt="">';}
 function frameOf(m){return m.frame||((Math.abs([...String(m.text||'')].reduce((a,c)=>a+c.charCodeAt(0),0))%4)+1);}
-function msgCard(m,toLabel,fromLabel){const len=[...String(m.text||'')].length;const basis=Math.min(640,300+len*4),fs=19+Math.min(6,Math.floor(len/18));const f=frameOf(m);return `<div class="bubble frameCard frame${f}" style="flex-basis:${basis}px;font-size:${fs}px">${mascotHtml(f)}<div class="msgTo">親愛的${toLabel}</div><div class="msgBody">${esc(m.text)}</div>${m.audio?`<audio controls src="${m.audio}" style="width:100%"></audio>`:''}<div class="msgFrom">${fromLabel}</div></div>`;}
+function msgCard(m,toLabel,fromLabel){const len=[...String(m.text||'')].length;const basis=Math.min(640,300+len*4),fs=19+Math.min(6,Math.floor(len/18));const f=frameOf(m);return `<div class="bubble frameCard frame${f}" style="flex:${Math.max(1,Math.round(len/15))} 1 ${basis}px;font-size:${fs}px">${mascotHtml(f)}<div class="msgTo">親愛的${toLabel}</div><div class="msgBody">${esc(m.text)}</div>${m.audio?`<audio controls src="${m.audio}" style="width:100%"></audio>`:''}<div class="msgFrom">${fromLabel}</div></div>`;}
 function pickFrame(n){selFrame=n;renderFramePicker();}
 function renderFramePicker(){const el=document.getElementById('framePicker');if(!el)return;const chosen=roster.find(r=>r.id===selTo);const toLabel=chosen?chosen.cls+String(chosen.seat).padStart(2,'0')+' '+nick(chosen.name):'60502 小怡';const body=(document.getElementById('msg').value||'').trim()||'一起打球的日子最開心';el.innerHTML=FRAMES.map((fr,i)=>`<div class="bubble frameCard frame${i+1} framePick ${selFrame===i+1?'sel':''}" onclick="pickFrame(${i+1})"><span class="pickName">${selFrame===i+1?'✅ ':''}${fr.name}</span>${mascotHtml(i+1)}<div class="msgTo">親愛的${toLabel}</div><div class="msgBody">${esc(body)}</div><div class="msgFrom">${me?nick(me.name):'小瑜'}</div></div>`).join('');}
 let messages=JSON.parse(localStorage.getItem('gw_msgs2')||'null')||[
