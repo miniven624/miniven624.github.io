@@ -53,6 +53,7 @@ background:linear-gradient(90deg,#2b3a67cc 0%,#7a4a7e66 55%,transparent 100%),ur
 <nav>
 <button id="nav-home" onclick="show('home')">留言牆首頁</button>
 <button id="nav-mine" class="alt" onclick="show('mine')">我的留言</button>
+<button id="nav-inbox" class="alt" onclick="show('inbox')">💌 個人留言區</button>
 <button id="nav-capsule" class="alt" onclick="show('capsule')">我的時光膠囊</button>
 <button id="nav-devinfo" class="alt" style="display:none" onclick="show('devinfo')">🛠️ 系統開發資訊</button>
 </nav>
@@ -84,6 +85,8 @@ background:linear-gradient(90deg,#2b3a67cc 0%,#7a4a7e66 55%,transparent 100%),ur
 <div class="card hidden" id="teacherPanel"><b class="big" id="teacherWho"></b>
 <div class="blue card" id="teacherStats"></div><div id="reviewList"></div></div>
 </section>
+
+<section id="inbox" class="hidden"><div class="card pink"><b class="big">💌 個人留言區</b><p>別人送給你的祝福都在這裡，慢慢欣賞 🌼 最新發布的在最上面。</p><div id="inboxContent"></div></div></section>
 
 <section id="capsule" class="hidden">
 <div class="card pink"><b class="big">🎁 我的時光膠囊</b>
@@ -124,7 +127,8 @@ background:linear-gradient(90deg,#2b3a67cc 0%,#7a4a7e66 55%,transparent 100%),ur
 <li>留言卡格式：「親愛的60502 小怡」→ 內文縮排 → 右下角留言者小名；留言者只顯示小名、不顯示班級座號，保留私密與神秘感。</li>
 <li>留言貼條隨字數放大；每則留言最多 120 字。</li>
 <li>畫面配合載具自動調整寬度，不浪費左右邊界。</li>
-<li>取消按讚功能，不做個人排行榜，避免變成人氣競賽。</li></ul></div>
+<li>取消按讚功能，不做個人排行榜，避免變成人氣競賽。</li>
+<li>個人留言區：畢業生登入後，集中欣賞別人給自己的已派送留言（未審核的不顯示），依發布時間最新置頂。</li></ul></div>
 <div class="card"><b class="big">🌳 班級留言樹成長標準</b><br>以每班 30 則祝福為 100%（正式版可依班級人數調整）：<ul>
 <li>🌰 0 則・0%：種子</li><li>🌱 1–3 則・約 3–10%：小苗</li>
 <li>🌿 4–8 則・約 13–27%：小樹枝</li><li>🌳 9–15 則・30–50%：綠色大樹</li>
@@ -189,7 +193,7 @@ let me=null,teacher=null,selClass=null,selTo=null;
 let recAudio=null,recorder=null,recChunks=[];
 const save=()=>localStorage.setItem('gw_msgs2',JSON.stringify(messages));
 const findP=id=>students.find(x=>x.id===id)||roster.find(x=>x.id===id)||{};
-function show(id){['home','mine','capsule','devinfo'].forEach(x=>{document.getElementById(x).classList.toggle('hidden',x!==id);const b=document.getElementById('nav-'+x);b.style.background=x===id?'#e75480':'#fff';b.style.color=x===id?'#fff':'#e75480';b.style.border='2px solid #e75480';});render();}
+function show(id){['home','mine','inbox','capsule','devinfo'].forEach(x=>{document.getElementById(x).classList.toggle('hidden',x!==id);const b=document.getElementById('nav-'+x);b.style.background=x===id?'#e75480':'#fff';b.style.color=x===id?'#fff':'#e75480';b.style.border='2px solid #e75480';});render();}
 const bgm=new Audio('graduation-bgm.mp3');
 bgm.loop=true;bgm.volume=0.7;
 function toggleMusic(){const b=document.getElementById('musicBtn');
@@ -271,6 +275,12 @@ function render(){syncLoginBtn();
   document.getElementById('selNickEl').innerHTML='<option>'+(chosen?'③ '+nick(chosen.name):'③ 小名')+'</option>';
   document.getElementById('sentList').innerHTML='<h3>我送出的留言</h3>'+messages.filter(m=>m.from===me.id).map(m=>{const t=findP(m.to);return `<div class="bubble" style="margin:8px 0"><div class="msgTo">親愛的${t.cls||''}${String(t.seat||'').padStart(2,'0')} ${nick(t.name)}</div><div class="msgBody">${esc(m.text)}</div><div class="msgFrom">${nick(me.name)} <small>（${m.status==='approved'?'已派送':m.status==='pending'?'審核中':'退回修改'}）</small></div></div>`;}).join('');
  }
+ const inboxEl=document.getElementById('inboxContent');
+ if(!me){inboxEl.innerHTML=teacher?'<p>老師身分沒有個人留言區唷，請登出後以畢業生測試學生身分登入預覽。</p>':'<p>請先按右上角「登入」，以畢業生身分進來，就能欣賞別人給你的留言。</p>';}
+ else if(me.type!=='畢業生'){inboxEl.innerHTML='<p>你是'+me.cls+String(me.seat).padStart(2,'0')+' '+nick(me.name)+'（在校生），留言是送給六年級畢業生的唷。等你畢業那年，這裡就會收到滿滿的祝福 🌼</p>';}
+ else{const received=messages.filter(m=>m.status==='approved'&&(m.to===me.id||(findP(m.to).cls===me.cls&&findP(m.to).seat===me.seat))).sort((a,b)=>(b.publishedAt||b.time)-(a.publishedAt||a.time));
+  inboxEl.innerHTML='<p><b>'+me.cls+String(me.seat).padStart(2,'0')+' '+nick(me.name)+'</b>，你共收到 '+received.length+' 則祝福 💌</p>'+(received.length?'<div class="cloud">'+received.map(m=>{const f=findP(m.from);const len=[...String(m.text||'')].length;const basis=Math.min(640,260+len*4),fs=19+Math.min(6,Math.floor(len/18));
+   return `<div class="bubble" style="flex-basis:${basis}px;font-size:${fs}px"><div class="msgTo">親愛的${me.cls}${String(me.seat).padStart(2,'0')} ${nick(me.name)}</div><div class="msgBody">${esc(m.text)}</div>${m.audio?`<audio controls src="${m.audio}" style="width:100%"></audio>`:''}<div class="msgFrom">${nick(f.name)} <small>・第${m.week||1}週${THEMES[(m.week||1)-1].name}</small></div></div>`;}).join('')+'</div>':'<p>還沒有收到留言，祝福正在路上 🌸</p>');}
  renderCapsule();
  if(teacher){
   const pending=messages.filter(m=>m.status==='pending');
