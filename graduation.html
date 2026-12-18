@@ -196,7 +196,7 @@ function render(){syncLoginBtn();
  document.getElementById('tree').innerHTML=[...new Set(roster.map(r=>r.cls))].map(c=>{
  const n=messages.filter(m=>m.status==='approved'&&(findP(m.to).cls===c)).length;
  const pct=Math.min(100,Math.round(n/30*100));
- const treeIcon=n===0?'🌰':n<4?'🌱':n<9?'🌿':n<16?'🌳':n<24?'🌸🌳':'🌸🌳🌸';
+ const treeIcon=n===0?'🌰':n<4?'🌱':n<9?'🌿':n<16?'🌳':n<24?'<span style="position:relative;display:inline-block">🌳<span style="position:absolute;left:50%;top:-18%;transform:translateX(-50%);font-size:.55em">🌸</span></span>':'<span style="position:relative;display:inline-block">🌳<span style="position:absolute;left:20%;top:-18%;font-size:.5em">🌸</span><span style="position:absolute;right:5%;top:5%;font-size:.5em">🌸</span></span>';
  return `<div class="person"><div style="font-size:${24+Math.min(n,30)*1.6}px">${treeIcon}</div><b>${c} 班</b><br><div style="background:#ffe0ee;border-radius:999px;height:12px;overflow:hidden"><div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#7ed491,#e75480)"></div></div>${n} 則祝福 · 茂盛度 ${pct}%</div>`;}).join('');
  document.getElementById('progress').innerHTML=`<b class="big">班級合作進度</b><br>每人送滿 3 則有效留言算完成，目前完成 ${done} / 10 位畢業生（測試資料）`;
  document.getElementById('needLogin').classList.toggle('hidden',!!(me||teacher));
