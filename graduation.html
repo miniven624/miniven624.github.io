@@ -5,23 +5,27 @@
 *{box-sizing:border-box}
 body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;font-size:19px;line-height:1.6;color:#4a2b3a;
 background:linear-gradient(160deg,#fff0f7 0%,#ffe3f0 30%,#e3f0ff 65%,#e8fff3 100%);background-attachment:fixed;min-height:100vh}
-header{background:linear-gradient(120deg,#ff8fb8,#ffb3d1 40%,#9fd8ff);padding:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 6px 24px #e7548033}
-h1{margin:0;font-size:36px;color:#fff;text-shadow:0 2px 10px #c93a6b66;letter-spacing:1px}.sub{color:#fff;opacity:.95}
-nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:18px}
+header{background:linear-gradient(120deg,#ff8fb8,#ffb3d1 40%,#9fd8ff);padding:22px clamp(12px,2vw,30px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 6px 24px #e7548033}
+h1{margin:0;font-size:clamp(27px,4.5vw,38px);color:#fff;text-shadow:0 2px 10px #c93a6b66;letter-spacing:1px}.sub{color:#fff;opacity:.95}
+nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:14px clamp(8px,1.5vw,20px)}
 nav button,.btn{background:linear-gradient(135deg,#ff5c93,#e75480);color:#fff;border:0;border-radius:999px;padding:13px 26px;font-size:20px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px #e7548055;transition:transform .15s}
 nav button:hover,.btn:hover{transform:translateY(-2px)}
 nav button.alt{background:#fff;color:#e75480;border:2px solid #ffb3d1}
-main{max-width:920px;margin:auto;padding:10px 18px 70px}
-.card{background:#ffffffdd;backdrop-filter:blur(6px);border-radius:26px;padding:26px;margin:18px 0;box-shadow:0 10px 30px #c93a6b1f;border:1px solid #fff}
-.cloud{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-.bubble{background:linear-gradient(135deg,#fff0f6,#ffe0ee);border-radius:24px 24px 24px 6px;padding:16px 20px;box-shadow:0 6px 16px #e7548026;animation:float 4s ease-in-out infinite}
+main,#devinfo{width:100%;max-width:none;margin:0;padding:8px clamp(8px,1.2vw,18px) 60px}
+.card{background:#ffffffdd;backdrop-filter:blur(6px);border-radius:26px;padding:clamp(16px,2.2vw,28px);margin:14px 0;box-shadow:0 10px 30px #c93a6b1f;border:1px solid #fff}
+.cloud{display:flex;flex-wrap:wrap;gap:14px;justify-content:flex-start;align-items:stretch}
+.bubble{background:linear-gradient(135deg,#fff0f6,#ffe0ee);border-radius:24px 24px 24px 6px;padding:18px 22px;box-shadow:0 6px 16px #e7548026;animation:float 4s ease-in-out infinite;flex:1 1 300px;max-width:100%;overflow-wrap:anywhere}
+.msgTo{font-weight:700;margin-bottom:6px}
+.msgBody{padding-left:1.6em;line-height:1.7;white-space:pre-wrap}
+.msgFrom{text-align:right;margin-top:8px}
+@media(max-width:640px){body{font-size:18px}nav button{flex:1 1 40%;padding:12px 8px;font-size:18px}.hero{padding:28px 18px}.hero h2{font-size:31px}.bubble{flex-basis:100%!important}select,textarea{font-size:17px;padding:11px}}
 .bubble:nth-child(3n){background:linear-gradient(135deg,#eaf4ff,#d6ecff);animation-delay:.6s}
 .bubble:nth-child(4n){background:linear-gradient(135deg,#eafff1,#d2f7df);animation-delay:1.2s}
 .bubble:nth-child(5n){background:linear-gradient(135deg,#fff7e0,#ffeec2);animation-delay:1.8s}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .big{font-size:27px}.pink{background:linear-gradient(135deg,#ffe3ee,#ffd0e2)}.green{background:linear-gradient(135deg,#e2f7e8,#c9f2d6)}.blue{background:linear-gradient(135deg,#e3f0ff,#cfe6ff)}
 select,textarea{width:100%;font-size:19px;padding:13px;border-radius:14px;border:2px solid #ffd0e2;box-sizing:border-box;margin:8px 0;background:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr));gap:12px}
 .person{background:#fff;border:2px solid #ffe0ee;border-radius:18px;padding:14px;text-align:center;cursor:pointer;transition:transform .15s}
 .person:hover{transform:translateY(-3px);border-color:#ff8fb8}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row .btn{flex:1}
@@ -31,7 +35,7 @@ select,textarea{width:100%;font-size:19px;padding:13px;border-radius:14px;border
 #whoami{font-weight:700;color:#fff;text-shadow:0 1px 6px #c93a6b88}
 
 /* 沉浸式情境 */
-.hero{position:relative;overflow:hidden;border-radius:32px;padding:44px 34px;color:#fff;margin:6px 0 18px;
+.hero{position:relative;overflow:hidden;border-radius:32px;padding:clamp(28px,4vw,48px) clamp(18px,3.5vw,40px);color:#fff;margin:6px 0 18px;
 background:linear-gradient(90deg,#2b3a67cc 0%,#7a4a7e66 55%,transparent 100%),url('graduation-scene.webp') center/cover;box-shadow:0 18px 44px #7a4a7e55}
 
 
@@ -60,7 +64,7 @@ background:linear-gradient(90deg,#2b3a67cc 0%,#7a4a7e66 55%,transparent 100%),ur
 <button class="btn" onclick="show('mine')">🌸 掛上我的祝福卡</button>
 <button class="btn" style="background:#ffffff33;border:2px solid #ffd98a" onclick="openGuide()">參觀指南</button></div>
 
-<div class="card blue"><b class="big" id="themeTitle">本週主題：感謝週</b><br><span id="themeDesc">謝謝陪你長大的每一個人。</span>越新的留言越上面，被按讚多的也會跑到前面唷。</div>
+<div class="card blue"><b class="big" id="themeTitle">本週主題：感謝週</b><br><span id="themeDesc">謝謝陪你長大的每一個人。</span>越新的留言越上面唷。</div>
 <div class="card" style="text-align:center"><div id="weekTabs" class="row"></div><p id="weekNote"></p></div><div class="card"><div class="cloud" id="cloud"></div></div>
 <div class="card green" id="progress"></div><div class="card"><b class="big">🌳 班級留言樹</b><p>每片葉子是一則已派送的祝福，留言越多，樹越茂盛。</p><div id="tree" class="grid"></div></div>
 </section>
@@ -73,7 +77,8 @@ background:linear-gradient(90deg,#2b3a67cc 0%,#7a4a7e66 55%,transparent 100%),ur
 <select id="selClassEl" onchange="pickClass(this.value)"></select>
 <select id="selSeatEl" onchange="pickSeat(this.value)"></select>
 <select id="selNickEl" disabled></select></div>
-<textarea id="msg" rows="3" placeholder="寫一句感謝或祝福的話…"></textarea>
+<textarea id="msg" rows="4" maxlength="120" oninput="updateMsgCount()" placeholder="寫一句感謝或祝福的話…（最多 120 字）"></textarea>
+<div id="msgCount" style="text-align:right;color:#e75480;font-weight:700">0 / 120 字</div>
 <button class="btn" onclick="sendMsg()" style="width:100%;margin-top:10px">送出留言（老師審核後派送）</button>
 <div id="sentList"></div></div>
 <div class="card hidden" id="teacherPanel"><b class="big" id="teacherWho"></b>
@@ -105,6 +110,8 @@ background:linear-gradient(90deg,#2b3a67cc 0%,#7a4a7e66 55%,transparent 100%),ur
 <li>每週不限留言次數；同一位留言者對同一位收件人只保留最新一則，新留言會覆蓋舊留言、不重複計分。</li>
 <li>選收件人三欄下拉：①畢業班級 ②座號 ③小名自動帶出確認（小名＝小＋名字最後一個字）。</li>
 <li>目前只開放文字留言；語音留言暫時取消，等老師討論後再決定是否開放。</li>
+<li>每則留言最多 120 字，輸入時會顯示字數。</li>
+<li>留言卡格式：「親愛的（班級座號連寫）小名」→ 內文縮排 → 右下角留言者小名。留言貼條會隨字數放大。</li>
 <li>學生留言時間 22:00–07:30 暫停；老師可隨時審核。</li></ul></div>
 <div class="card"><b class="big">✅ 審核與派送</b><ul>
 <li>先審後送：老師核可後立即派送到首頁留言牆。</li>
@@ -112,11 +119,12 @@ background:linear-gradient(90deg,#2b3a67cc 0%,#7a4a7e66 55%,transparent 100%),ur
 <li>可勾選核可後一鍵通過；有問題的留言可退回修改。</li>
 <li>實測階段暫不分班，所有單一簽入成功的老師可看全部留言；正式上線老師只看自己班上的待審核留言（首次登入先確認自己帶的班級）。</li>
 <li>所有在校生留言都由收留言的畢業班導師審核（待討論確認）：因為畢業班導師比較了解自己班孩子的特質，較能判斷留言適不適合這位畢業生；送出孩子班級導師不了解收件畢業生，難以判斷。</li></ul></div>
-<div class="card"><b class="big">🏠 首頁留言牆與按讚</b><ul>
-<li>首頁文字雲顯示已通過留言，越新越上面；非當天留言讚越多越上面。</li>
-<li>首頁只顯示「留言者小名 → 被留言者班級座號連寫＋小名」（例：小庭 → 60101 小安），保留私密與神秘感。</li>
-<li>只有畢業生可以按讚，每週 5 個點數；同一則不能重複點，可點自己也可點別人寫得好的；再按一次取消並退回點數。</li>
-<li>不做個人排行榜，避免變成人氣競賽。</li></ul></div>
+<div class="card"><b class="big">🏠 首頁留言牆</b><ul>
+<li>首頁顯示已通過留言，越新越上面。</li>
+<li>留言卡格式：「親愛的60502 小怡」→ 內文縮排 → 右下角留言者小名；留言者只顯示小名、不顯示班級座號，保留私密與神秘感。</li>
+<li>留言貼條隨字數放大；每則留言最多 120 字。</li>
+<li>畫面配合載具自動調整寬度，不浪費左右邊界。</li>
+<li>取消按讚功能，不做個人排行榜，避免變成人氣競賽。</li></ul></div>
 <div class="card"><b class="big">🌳 班級留言樹成長標準</b><br>以每班 30 則祝福為 100%（正式版可依班級人數調整）：<ul>
 <li>🌰 0 則・0%：種子</li><li>🌱 1–3 則・約 3–10%：小苗</li>
 <li>🌿 4–8 則・約 13–27%：小樹枝</li><li>🌳 9–15 則・30–50%：綠色大樹</li>
@@ -151,6 +159,7 @@ for(let i=0;i<10;i++){students.push({id:'G'+i,name:surnames[(i+5)%20]+'小'+give
 const roster=[];
 for(let c=1;c<=15;c++)for(let seat=1;seat<=3;seat++){const i=(c+seat)%20;roster.push({id:'R'+c+'_'+seat,name:surnames[i]+'小'+given[i],cls:'6'+String(c).padStart(2,'0'),seat,type:'畢業生'});}
 const nick=n=>'小'+(n||'').slice(-1);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let messages=JSON.parse(localStorage.getItem('gw_msgs2')||'null')||[
 {from:'S1',to:'R1_1',text:'謝謝你陪我練大隊接力！',likes:3,status:'approved',time:Date.now()-3600e3},
 {from:'G0',to:'R2_2',text:'祝我們國中也一起加油',likes:1,status:'approved',time:Date.now()-7200e3}];
@@ -177,7 +186,6 @@ function autoWeek(){const now=new Date();if(now.getMonth()!==4)return 1;const st
  const w=Math.floor((now-start)/(7*86400000))+1;return Math.min(4,Math.max(1,w));}
 let currentWeek=autoWeek(),viewWeek=currentWeek;
 let me=null,teacher=null,selClass=null,selTo=null;
-let liked=JSON.parse(localStorage.getItem('gw_liked')||'{}');
 let recAudio=null,recorder=null,recChunks=[];
 const save=()=>localStorage.setItem('gw_msgs2',JSON.stringify(messages));
 const findP=id=>students.find(x=>x.id===id)||roster.find(x=>x.id===id)||{};
@@ -235,13 +243,11 @@ function render(){syncLoginBtn();
  document.getElementById('nav-capsule').style.display=(me&&me.type==='在校生')?'none':'';
  document.getElementById('nav-devinfo').style.display=teacher?'':'none';
  if(me&&me.type==='在校生'&&!document.getElementById('capsule').classList.contains('hidden'))show('mine');
- const approved=messages.filter(m=>m.status==='approved'&&(m.week||1)===viewWeek).sort((a,b)=>(b.time-a.time)+(b.likes-a.likes)*3600e3);
+ const approved=messages.filter(m=>m.status==='approved'&&(m.week||1)===viewWeek).sort((a,b)=>b.time-a.time);
  document.getElementById('cloud').innerHTML=approved.map(m=>{const f=findP(m.from),t=findP(m.to);
-  const canLike=me&&me.type==='畢業生';const mine=me&&(liked[me.id]||[]).includes(messages.indexOf(m));
-  const left=me?5-(liked[me.id]||[]).length:0;
-  return `<div class="bubble" style="font-size:${19+m.likes*2}px">${m.text}${m.audio?`<br><audio controls src="${m.audio}" style="width:100%"></audio>`:''}<br><small>${nick(f.name)} → ${t.cls||''}${String(t.seat||'').padStart(2,'0')} ${nick(t.name)}</small><br>
-  <button class="btn" style="padding:6px 16px;font-size:17px;${(!canLike||(!mine&&left<=0))?'background:#ccc':''}" ${(!canLike||(!mine&&left<=0))?'disabled':''} onclick="likeMsg(${messages.indexOf(m)})">♥ 按讚 ${m.likes}</button>
-  <small>${!me?'畢業生登入後可按讚':me.type!=='畢業生'?'只有畢業生能按讚':mine?'再按一次取消':`本週剩 ${left} 點`}</small></div>`;}).join('')||'還沒有留言';
+  const len=[...String(m.text||'')].length;
+  const basis=Math.min(640,260+len*4),fs=19+Math.min(6,Math.floor(len/18));
+  return `<div class="bubble" style="flex-basis:${basis}px;font-size:${fs}px"><div class="msgTo">親愛的${t.cls||''}${String(t.seat||'').padStart(2,'0')} ${nick(t.name)}</div><div class="msgBody">${esc(m.text)}</div>${m.audio?`<audio controls src="${m.audio}" style="width:100%"></audio>`:''}<div class="msgFrom">${nick(f.name)}</div></div>`;}).join('')||'還沒有留言';
  const done=students.filter(s=>s.type==='畢業生'&&new Set(messages.filter(m=>m.from===s.id&&m.status!=='returned').map(m=>m.to)).size>=3).length;
  document.getElementById('tree').innerHTML=[...new Set(roster.map(r=>r.cls))].map(c=>{
  const n=messages.filter(m=>m.status==='approved'&&(findP(m.to).cls===c)).length;
@@ -256,14 +262,14 @@ function render(){syncLoginBtn();
  if(me){
   document.getElementById('who').textContent=`${me.cls}${String(me.seat).padStart(2,'0')} ${nick(me.name)} 的留言`;
   const sent=new Set(messages.filter(m=>m.from===me.id).map(m=>m.to));
-  document.getElementById('myProgress').innerHTML=`已送給 ${sent.size} 人，送滿 3 人就完成小葉子 🍃　本週按讚點數：${me.type==='畢業生'?5-(liked[me.id]||[]).length+' 點':'畢業生才有'}`;
+  document.getElementById('myProgress').innerHTML=`已送給 ${sent.size} 人，送滿 3 人就完成小葉子 🍃`;
   const classes=[...new Set(roster.map(r=>r.cls))];
   document.getElementById('selClassEl').innerHTML='<option value="">① 畢業班級</option>'+classes.map(c=>`<option value="${c}" ${selClass===c?'selected':''}>${c} 班</option>`).join('');
   const list=roster.filter(r=>r.cls===selClass);
   document.getElementById('selSeatEl').innerHTML='<option value="">② 座號</option>'+list.map(r=>`<option value="${r.id}" ${selTo===r.id?'selected':''}>${sent.has(r.id)?'💗':'🤍'} ${r.seat} 號</option>`).join('');
   const chosen=roster.find(r=>r.id===selTo);
   document.getElementById('selNickEl').innerHTML='<option>'+(chosen?'③ '+nick(chosen.name):'③ 小名')+'</option>';
-  document.getElementById('sentList').innerHTML='<h3>我送出的留言</h3>'+messages.filter(m=>m.from===me.id).map(m=>{const t=findP(m.to);return `<div class="bubble" style="margin:8px 0">給 ${t.cls||''}${String(t.seat||'').padStart(2,'0')} ${nick(t.name)}：${m.text} <small>（${m.status==='approved'?'已派送':m.status==='pending'?'審核中':'退回修改'}）</small></div>`;}).join('');
+  document.getElementById('sentList').innerHTML='<h3>我送出的留言</h3>'+messages.filter(m=>m.from===me.id).map(m=>{const t=findP(m.to);return `<div class="bubble" style="margin:8px 0"><div class="msgTo">親愛的${t.cls||''}${String(t.seat||'').padStart(2,'0')} ${nick(t.name)}</div><div class="msgBody">${esc(m.text)}</div><div class="msgFrom">${nick(me.name)} <small>（${m.status==='approved'?'已派送':m.status==='pending'?'審核中':'退回修改'}）</small></div></div>`;}).join('');
  }
  renderCapsule();
  if(teacher){
@@ -279,20 +285,18 @@ function render(){syncLoginBtn();
 }
 function pickClass(c){selClass=c;selTo=null;render();}
 function pickSeat(id){selTo=id;render();}
+function updateMsgCount(){const el=document.getElementById('msg');document.getElementById('msgCount').textContent=[...el.value].length+' / 120 字';}
 function sendMsg(){const to=selTo;const text=document.getElementById('msg').value.trim();
  if(!to)return alert('先選班級，再選座號唷');
  if(!text)return alert('先寫一句話唷');
+ if([...text].length>120)return alert('留言最多 120 字唷，請再縮短一點');
  messages=messages.filter(m=>!(m.from===me.id&&m.to===to));
- messages.push({from:me.id,to,text:text,likes:0,status:'pending',week:currentWeek,time:Date.now()});
- document.getElementById('msg').value='';save();render();alert('送出了，老師審核後就會派送 🌼');}
+ messages.push({from:me.id,to,text:text,status:'pending',week:currentWeek,time:Date.now()});
+ document.getElementById('msg').value='';updateMsgCount();save();render();alert('送出了，老師審核後就會派送 🌼');}
 function approveChecked(){const chks=[...document.querySelectorAll('.approveChk:checked')];
  if(!chks.length)return alert('先勾選要核可的留言唷');
  chks.forEach(c=>messages[+c.value].status='approved');save();render();alert('已一鍵通過 '+chks.length+' 則 🌼');}
 function review(i,st){messages[i].status=st;save();render();}
-function likeMsg(i){if(!me||me.type!=='畢業生')return;liked[me.id]=liked[me.id]||[];
- if(liked[me.id].includes(i)){liked[me.id]=liked[me.id].filter(x=>x!==i);messages[i].likes=Math.max(0,messages[i].likes-1);}
- else{if(liked[me.id].length>=5)return;liked[me.id].push(i);messages[i].likes++;}
- localStorage.setItem('gw_liked',JSON.stringify(liked));save();render();}
 async function toggleRec(){
  const btn=document.getElementById('recBtn');
  if(recorder&&recorder.state==='recording'){recorder.stop();return;}
