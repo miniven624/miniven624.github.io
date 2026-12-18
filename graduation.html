@@ -204,6 +204,10 @@ if(!localStorage.getItem('gw_seeded2')){
   messages.push({from:st.id,to:to.id,text:texts2[(ci+k)%texts2.length],likes:(ci+k)%6,status:'approved',week:(k%4)+1,time:Date.now()-(ci*100+k)*60000});
  }});
  localStorage.setItem('gw_seeded2','1');localStorage.setItem('gw_msgs2',JSON.stringify(messages));}
+if(!localStorage.getItem('gw_seeded3')){
+ const demoTexts=["謝謝你陪我一起長大，畢業快樂！", "謝謝你每天陪我聊天、陪我笑，國中也要繼續當好朋友喔！", "還記得我們一起在操場跑大隊接力、一起在教室裡大笑的日子嗎？謝謝你陪我走過小學六年，祝你國中生活順順利利、交到很多新朋友！", "親愛的同學，謝謝你在我難過的時候陪我、在我開心的時候跟我一起大笑。我們一起上課、一起打球、一起準備考試，這些回憶我都會好好收藏。到了國中，希望你勇敢追夢、每天都開開心心，畢業快樂！", "謝謝你陪我走過小學六年。還記得我們一起在操場跑步、一起在教室認真上課、一起在下課分享小秘密嗎？這些回憶我會永遠收藏在心裡。到了國中，希望你勇敢追夢、交到許多好朋友、每天開開心心。無論未來走到哪裡，都不要忘記我們曾經一起長大。畢業快樂，珍重！"];
+ demoTexts.forEach((text,i)=>{messages.push({from:'S'+i,to:'R'+(i+1)+'_1',text:text,frame:(i%4)+1,status:'approved',week:1,time:Date.now(),publishedAt:Date.now()+(5-i)*60000});});
+ localStorage.setItem('gw_seeded3','1');localStorage.setItem('gw_msgs2',JSON.stringify(messages));}
 messages.forEach((m,i)=>{if(!m.week)m.week=(i%4)+1;});localStorage.setItem('gw_msgs2',JSON.stringify(messages));
 const THEMES=[{name:'感謝週',icon:'🌸',title:'如果祝福會開花，你想把哪一句話掛上樹？',desc:'謝謝陪你長大的每一個人。',img:'graduation-scene.webp'},
 {name:'回憶週',icon:'📖',title:'翻開紀念冊，哪一頁最難忘？',desc:'分享小學六年最珍貴的回憶。',img:'scene-memory.webp'},
