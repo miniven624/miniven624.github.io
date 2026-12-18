@@ -18,6 +18,20 @@ main,#devinfo{width:100%;max-width:none;margin:0;padding:8px clamp(8px,1.2vw,18p
 .msgTo{font-weight:700;margin-bottom:6px}
 .msgBody{padding-left:1.6em;line-height:1.7;white-space:pre-wrap}
 .msgFrom{text-align:right;margin-top:8px}
+.bubble{position:relative}
+.bubble.frameCard{padding-left:88px;min-height:158px}
+.bubble.frame1{background:radial-gradient(circle at 88% 12%,#fff8 0 26px,transparent 27px),linear-gradient(135deg,#fff0f6,#ffd9e8);border:3px dashed #ff8fb8}
+.bubble.frame2{background:radial-gradient(circle at 12% 18%,#fff9 0 20px,transparent 21px),linear-gradient(135deg,#eaf6ff,#cfeaff);border:3px solid #7ec3f7}
+.bubble.frame3{background:radial-gradient(circle at 90% 85%,#fff8 0 24px,transparent 25px),linear-gradient(135deg,#eafff1,#cdeed8);border:3px dotted #57b97e}
+.bubble.frame4{background:radial-gradient(circle at 85% 15%,#fff9 0 22px,transparent 23px),linear-gradient(135deg,#fff8df,#ffe9ad);border:5px double #f2b84b}
+.mascot{position:absolute;left:8px;bottom:4px;height:118px;pointer-events:none;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 3px 4px #0002);animation:bob 2.6s ease-in-out infinite}
+.mascot.mini{left:auto;right:6px;bottom:auto;top:4px;height:76px;animation-delay:.8s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
+.frameGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin:10px 0}
+.framePick{cursor:pointer;font-size:17px;flex:none}
+.framePick.sel{outline:4px solid #e75480;outline-offset:2px}
+.framePick .pickName{font-weight:800;color:#e75480}
+@media(max-width:640px){.bubble.frameCard{padding-left:76px}.mascot{height:104px}.mascot.mini{height:64px}}
 @media(max-width:640px){body{font-size:18px}nav button{flex:1 1 40%;padding:12px 8px;font-size:18px}.hero{padding:28px 18px}.hero h2{font-size:31px}.bubble{flex-basis:100%!important}select,textarea{font-size:17px;padding:11px}}
 .bubble:nth-child(3n){background:linear-gradient(135deg,#eaf4ff,#d6ecff);animation-delay:.6s}
 .bubble:nth-child(4n){background:linear-gradient(135deg,#eafff1,#d2f7df);animation-delay:1.2s}
@@ -80,6 +94,7 @@ background:linear-gradient(90deg,#2b3a67cc 0%,#7a4a7e66 55%,transparent 100%),ur
 <select id="selNickEl" disabled></select></div>
 <textarea id="msg" rows="4" maxlength="120" oninput="updateMsgCount()" placeholder="寫一句感謝或祝福的話…（最多 120 字）"></textarea>
 <div id="msgCount" style="text-align:right;color:#e75480;font-weight:700">0 / 120 字</div>
+<p style="margin:14px 0 2px"><b>選一個喜歡的留言卡外框</b>（清清／水水陪你送祝福 🐱）：</p><div id="framePicker" class="frameGrid"></div>
 <button class="btn" onclick="sendMsg()" style="width:100%;margin-top:10px">送出留言（老師審核後派送）</button>
 <div id="sentList"></div></div>
 <div class="card hidden" id="teacherPanel"><b class="big" id="teacherWho"></b>
@@ -115,6 +130,7 @@ background:linear-gradient(90deg,#2b3a67cc 0%,#7a4a7e66 55%,transparent 100%),ur
 <li>目前只開放文字留言；語音留言暫時取消，等老師討論後再決定是否開放。</li>
 <li>每則留言最多 120 字，輸入時會顯示字數。</li>
 <li>留言卡格式：「親愛的（班級座號連寫）小名」→ 內文縮排 → 右下角留言者小名。留言貼條會隨字數放大。</li>
+<li>送出前可選 4 種清清／水水學校娃娃留言卡外框：🌸粉紅櫻花框、🩵天空藍框、🌿薄荷綠框、🌼奶油黃框，選好的外框會跟著留言一起上牆。</li>
 <li>學生留言時間 22:00–07:30 暫停；老師可隨時審核。</li></ul></div>
 <div class="card"><b class="big">✅ 審核與派送</b><ul>
 <li>先審後送：老師核可後立即派送到首頁留言牆。</li>
@@ -164,6 +180,13 @@ const roster=[];
 for(let c=1;c<=15;c++)for(let seat=1;seat<=3;seat++){const i=(c+seat)%20;roster.push({id:'R'+c+'_'+seat,name:surnames[i]+'小'+given[i],cls:'6'+String(c).padStart(2,'0'),seat,type:'畢業生'});}
 const nick=n=>'小'+(n||'').slice(-1);
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FRAMES=[{name:'🌸 粉紅櫻花框'},{name:'🩵 天空藍框'},{name:'🌿 薄荷綠框'},{name:'🌼 奶油黃框'}];
+let selFrame=1;
+function mascotHtml(f){if(f===1)return '<img class="mascot" src="mascot-girl.webp" alt="清水學校娃娃">';if(f===2)return '<img class="mascot" src="mascot-boy.webp" alt="清水學校娃娃">';if(f===3)return '<img class="mascot" src="mascot-girl.webp" alt="清水學校娃娃"><img class="mascot mini" src="mascot-boy.webp" alt="">';return '<img class="mascot" src="mascot-boy.webp" alt="清水學校娃娃"><img class="mascot mini" src="mascot-girl.webp" alt="">';}
+function frameOf(m){return m.frame||((Math.abs([...String(m.text||'')].reduce((a,c)=>a+c.charCodeAt(0),0))%4)+1);}
+function msgCard(m,toLabel,fromLabel){const len=[...String(m.text||'')].length;const basis=Math.min(640,300+len*4),fs=19+Math.min(6,Math.floor(len/18));const f=frameOf(m);return `<div class="bubble frameCard frame${f}" style="flex-basis:${basis}px;font-size:${fs}px">${mascotHtml(f)}<div class="msgTo">親愛的${toLabel}</div><div class="msgBody">${esc(m.text)}</div>${m.audio?`<audio controls src="${m.audio}" style="width:100%"></audio>`:''}<div class="msgFrom">${fromLabel}</div></div>`;}
+function pickFrame(n){selFrame=n;renderFramePicker();}
+function renderFramePicker(){const el=document.getElementById('framePicker');if(!el)return;const chosen=roster.find(r=>r.id===selTo);const toLabel=chosen?chosen.cls+String(chosen.seat).padStart(2,'0')+' '+nick(chosen.name):'60502 小怡';const body=(document.getElementById('msg').value||'').trim()||'一起打球的日子最開心';el.innerHTML=FRAMES.map((fr,i)=>`<div class="bubble frameCard frame${i+1} framePick ${selFrame===i+1?'sel':''}" onclick="pickFrame(${i+1})"><span class="pickName">${selFrame===i+1?'✅ ':''}${fr.name}</span>${mascotHtml(i+1)}<div class="msgTo">親愛的${toLabel}</div><div class="msgBody">${esc(body)}</div><div class="msgFrom">${me?nick(me.name):'小瑜'}</div></div>`).join('');}
 let messages=JSON.parse(localStorage.getItem('gw_msgs2')||'null')||[
 {from:'S1',to:'R1_1',text:'謝謝你陪我練大隊接力！',likes:3,status:'approved',time:Date.now()-3600e3},
 {from:'G0',to:'R2_2',text:'祝我們國中也一起加油',likes:1,status:'approved',time:Date.now()-7200e3}];
@@ -249,9 +272,7 @@ function render(){syncLoginBtn();
  if(me&&me.type==='在校生'&&!document.getElementById('capsule').classList.contains('hidden'))show('mine');
  const approved=messages.filter(m=>m.status==='approved'&&(m.week||1)===viewWeek).sort((a,b)=>(b.publishedAt||b.time)-(a.publishedAt||a.time));
  document.getElementById('cloud').innerHTML=approved.map(m=>{const f=findP(m.from),t=findP(m.to);
-  const len=[...String(m.text||'')].length;
-  const basis=Math.min(640,260+len*4),fs=19+Math.min(6,Math.floor(len/18));
-  return `<div class="bubble" style="flex-basis:${basis}px;font-size:${fs}px"><div class="msgTo">親愛的${t.cls||''}${String(t.seat||'').padStart(2,'0')} ${nick(t.name)}</div><div class="msgBody">${esc(m.text)}</div>${m.audio?`<audio controls src="${m.audio}" style="width:100%"></audio>`:''}<div class="msgFrom">${nick(f.name)}</div></div>`;}).join('')||'還沒有留言';
+  return msgCard(m,(t.cls||'')+String(t.seat||'').padStart(2,'0')+' '+nick(t.name),nick(f.name));}).join('')||'還沒有留言';
  const done=students.filter(s=>s.type==='畢業生'&&new Set(messages.filter(m=>m.from===s.id&&m.status!=='returned').map(m=>m.to)).size>=3).length;
  document.getElementById('tree').innerHTML=[...new Set(roster.map(r=>r.cls))].map(c=>{
  const n=messages.filter(m=>m.status==='approved'&&(findP(m.to).cls===c)).length;
@@ -273,14 +294,15 @@ function render(){syncLoginBtn();
   document.getElementById('selSeatEl').innerHTML='<option value="">② 座號</option>'+list.map(r=>`<option value="${r.id}" ${selTo===r.id?'selected':''}>${sent.has(r.id)?'💗':'🤍'} ${r.seat} 號</option>`).join('');
   const chosen=roster.find(r=>r.id===selTo);
   document.getElementById('selNickEl').innerHTML='<option>'+(chosen?'③ '+nick(chosen.name):'③ 小名')+'</option>';
-  document.getElementById('sentList').innerHTML='<h3>我送出的留言</h3>'+messages.filter(m=>m.from===me.id).map(m=>{const t=findP(m.to);return `<div class="bubble" style="margin:8px 0"><div class="msgTo">親愛的${t.cls||''}${String(t.seat||'').padStart(2,'0')} ${nick(t.name)}</div><div class="msgBody">${esc(m.text)}</div><div class="msgFrom">${nick(me.name)} <small>（${m.status==='approved'?'已派送':m.status==='pending'?'審核中':'退回修改'}）</small></div></div>`;}).join('');
+  renderFramePicker();
+  document.getElementById('sentList').innerHTML='<h3>我送出的留言</h3>'+messages.filter(m=>m.from===me.id).map(m=>{const t=findP(m.to);return msgCard(m,(t.cls||'')+String(t.seat||'').padStart(2,'0')+' '+nick(t.name),nick(me.name)+' <small>（'+(m.status==='approved'?'已派送':m.status==='pending'?'審核中':'退回修改')+'）</small>');}).join('');
  }
  const inboxEl=document.getElementById('inboxContent');
  if(!me){inboxEl.innerHTML=teacher?'<p>老師身分沒有個人留言區唷，請登出後以畢業生測試學生身分登入預覽。</p>':'<p>請先按右上角「登入」，以畢業生身分進來，就能欣賞別人給你的留言。</p>';}
  else if(me.type!=='畢業生'){inboxEl.innerHTML='<p>你是'+me.cls+String(me.seat).padStart(2,'0')+' '+nick(me.name)+'（在校生），留言是送給六年級畢業生的唷。等你畢業那年，這裡就會收到滿滿的祝福 🌼</p>';}
  else{const received=messages.filter(m=>m.status==='approved'&&(m.to===me.id||(findP(m.to).cls===me.cls&&findP(m.to).seat===me.seat))).sort((a,b)=>(b.publishedAt||b.time)-(a.publishedAt||a.time));
-  inboxEl.innerHTML='<p><b>'+me.cls+String(me.seat).padStart(2,'0')+' '+nick(me.name)+'</b>，你共收到 '+received.length+' 則祝福 💌</p>'+(received.length?'<div class="cloud">'+received.map(m=>{const f=findP(m.from);const len=[...String(m.text||'')].length;const basis=Math.min(640,260+len*4),fs=19+Math.min(6,Math.floor(len/18));
-   return `<div class="bubble" style="flex-basis:${basis}px;font-size:${fs}px"><div class="msgTo">親愛的${me.cls}${String(me.seat).padStart(2,'0')} ${nick(me.name)}</div><div class="msgBody">${esc(m.text)}</div>${m.audio?`<audio controls src="${m.audio}" style="width:100%"></audio>`:''}<div class="msgFrom">${nick(f.name)} <small>・第${m.week||1}週${THEMES[(m.week||1)-1].name}</small></div></div>`;}).join('')+'</div>':'<p>還沒有收到留言，祝福正在路上 🌸</p>');}
+  inboxEl.innerHTML='<p><b>'+me.cls+String(me.seat).padStart(2,'0')+' '+nick(me.name)+'</b>，你共收到 '+received.length+' 則祝福 💌</p>'+(received.length?'<div class="cloud">'+received.map(m=>{const f=findP(m.from);
+   return msgCard(m,me.cls+String(me.seat).padStart(2,'0')+' '+nick(me.name),nick(f.name)+' <small>・第'+(m.week||1)+'週'+THEMES[(m.week||1)-1].name+'</small>');}).join('')+'</div>':'<p>還沒有收到留言，祝福正在路上 🌸</p>');}
  renderCapsule();
  if(teacher){
   const pending=messages.filter(m=>m.status==='pending');
@@ -295,13 +317,13 @@ function render(){syncLoginBtn();
 }
 function pickClass(c){selClass=c;selTo=null;render();}
 function pickSeat(id){selTo=id;render();}
-function updateMsgCount(){const el=document.getElementById('msg');document.getElementById('msgCount').textContent=[...el.value].length+' / 120 字';}
+function updateMsgCount(){const el=document.getElementById('msg');document.getElementById('msgCount').textContent=[...el.value].length+' / 120 字';renderFramePicker();}
 function sendMsg(){const to=selTo;const text=document.getElementById('msg').value.trim();
  if(!to)return alert('先選班級，再選座號唷');
  if(!text)return alert('先寫一句話唷');
  if([...text].length>120)return alert('留言最多 120 字唷，請再縮短一點');
  messages=messages.filter(m=>!(m.from===me.id&&m.to===to));
- messages.push({from:me.id,to,text:text,status:'pending',week:currentWeek,time:Date.now()});
+ messages.push({from:me.id,to,text:text,frame:selFrame,status:'pending',week:currentWeek,time:Date.now()});
  document.getElementById('msg').value='';updateMsgCount();save();render();alert('送出了，老師審核後就會派送 🌼');}
 function approveChecked(){const chks=[...document.querySelectorAll('.approveChk:checked')];
  if(!chks.length)return alert('先勾選要核可的留言唷');
