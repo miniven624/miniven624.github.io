@@ -115,7 +115,7 @@ const THEMES=[{name:'感謝週',icon:'🌸',title:'如果祝福會開花，你�
 {name:'回憶週',icon:'📖',title:'翻開紀念冊，哪一頁最難忘？',desc:'分享小學六年最珍貴的回憶。',img:'scene-memory.webp'},
 {name:'祝福週',icon:'🕊️',title:'把祝福摺成紙飛機，飛向未來。',desc:'送給畢業生走向國中的祝福。',img:'scene-blessing.webp'},
 {name:'最後衝刺',icon:'🎓',title:'最後一週，把還沒說的話說完。',desc:'把握畢業前的最後機會。',img:'scene-stage.webp'}];
-function autoWeek(){const now=new Date();const start=new Date(now.getFullYear(),4,1);
+function autoWeek(){const now=new Date();if(now.getMonth()!==4)return 1;const start=new Date(now.getFullYear(),4,1);
  const w=Math.floor((now-start)/(7*86400000))+1;return Math.min(4,Math.max(1,w));}
 let currentWeek=autoWeek(),viewWeek=currentWeek;
 let me=null,teacher=null,selClass=null,selTo=null;
