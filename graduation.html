@@ -196,7 +196,8 @@ function render(){syncLoginBtn();
  document.getElementById('tree').innerHTML=[...new Set(roster.map(r=>r.cls))].map(c=>{
  const n=messages.filter(m=>m.status==='approved'&&(findP(m.to).cls===c)).length;
  const pct=Math.min(100,Math.round(n/30*100));
- const treeIcon=n===0?'🌰':n<4?'🌱':n<9?'🌿':n<16?'🌳':n<24?'<span style="position:relative;display:inline-block">🌳<span style="position:absolute;left:50%;top:-18%;transform:translateX(-50%);font-size:.55em">🌸</span></span>':'<span style="position:relative;display:inline-block">🌳<span style="position:absolute;left:20%;top:-18%;font-size:.5em">🌸</span><span style="position:absolute;right:5%;top:5%;font-size:.5em">🌸</span></span>';
+ const pinkTree=`<svg viewBox="0 0 110 130" style="width:1em;height:1.18em;vertical-align:middle"><rect x="50" y="85" width="10" height="35" rx="4" fill="#8b5a3c"/><circle cx="55" cy="45" r="34" fill="#ffb7d5"/><circle cx="32" cy="62" r="22" fill="#ffc9e0"/><circle cx="78" cy="62" r="22" fill="#ff9fc7"/><circle cx="45" cy="35" r="5" fill="#fff"/><circle cx="66" cy="52" r="5" fill="#fff"/><circle cx="55" cy="68" r="4" fill="#fff"/></svg>`;
+ const treeIcon=n===0?'🌰':n<4?'🌱':n<9?'🌿':n<16?'🌳':pinkTree;
  return `<div class="person"><div style="font-size:${24+Math.min(n,30)*1.6}px">${treeIcon}</div><b>${c} 班</b><br><div style="background:#ffe0ee;border-radius:999px;height:12px;overflow:hidden"><div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#7ed491,#e75480)"></div></div>${n} 則祝福 · 茂盛度 ${pct}%</div>`;}).join('');
  document.getElementById('progress').innerHTML=`<b class="big">班級合作進度</b><br>每人送滿 3 則有效留言算完成，目前完成 ${done} / 10 位畢業生（測試資料）`;
  document.getElementById('needLogin').classList.toggle('hidden',!!(me||teacher));
