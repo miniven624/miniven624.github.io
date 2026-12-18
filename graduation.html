@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六年級畢業時光留言牆（老師實測版）</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;font-size:19px;line-height:1.6;color:#4a2b3a;
+background:linear-gradient(160deg,#fff0f7 0%,#ffe3f0 30%,#e3f0ff 65%,#e8fff3 100%);background-attachment:fixed;min-height:100vh}
+header{background:linear-gradient(120deg,#ff8fb8,#ffb3d1 40%,#9fd8ff);padding:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 6px 24px #e7548033}
+h1{margin:0;font-size:36px;color:#fff;text-shadow:0 2px 10px #c93a6b66;letter-spacing:1px}.sub{color:#fff;opacity:.95}
+nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:18px}
+nav button,.btn{background:linear-gradient(135deg,#ff5c93,#e75480);color:#fff;border:0;border-radius:999px;padding:13px 26px;font-size:20px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px #e7548055;transition:transform .15s}
+nav button:hover,.btn:hover{transform:translateY(-2px)}
+nav button.alt{background:#fff;color:#e75480;border:2px solid #ffb3d1}
+main{max-width:920px;margin:auto;padding:10px 18px 70px}
+.card{background:#ffffffdd;backdrop-filter:blur(6px);border-radius:26px;padding:26px;margin:18px 0;box-shadow:0 10px 30px #c93a6b1f;border:1px solid #fff}
+.cloud{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.bubble{background:linear-gradient(135deg,#fff0f6,#ffe0ee);border-radius:24px 24px 24px 6px;padding:16px 20px;box-shadow:0 6px 16px #e7548026;animation:float 4s ease-in-out infinite}
+.bubble:nth-child(3n){background:linear-gradient(135deg,#eaf4ff,#d6ecff);animation-delay:.6s}
+.bubble:nth-child(4n){background:linear-gradient(135deg,#eafff1,#d2f7df);animation-delay:1.2s}
+.bubble:nth-child(5n){background:linear-gradient(135deg,#fff7e0,#ffeec2);animation-delay:1.8s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.big{font-size:27px}.pink{background:linear-gradient(135deg,#ffe3ee,#ffd0e2)}.green{background:linear-gradient(135deg,#e2f7e8,#c9f2d6)}.blue{background:linear-gradient(135deg,#e3f0ff,#cfe6ff)}
+select,textarea{width:100%;font-size:19px;padding:13px;border-radius:14px;border:2px solid #ffd0e2;box-sizing:border-box;margin:8px 0;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.person{background:#fff;border:2px solid #ffe0ee;border-radius:18px;padding:14px;text-align:center;cursor:pointer;transition:transform .15s}
+.person:hover{transform:translateY(-3px);border-color:#ff8fb8}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row .btn{flex:1}
+.hidden{display:none}
+#modal{position:fixed;inset:0;background:#4a2b3a88;backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+#modalBox{background:linear-gradient(160deg,#fff,#fff0f7);border-radius:28px;padding:30px;max-width:640px;width:100%;max-height:85vh;overflow:auto;text-align:center;box-shadow:0 20px 50px #0003}
+#whoami{font-weight:700;color:#fff;text-shadow:0 1px 6px #c93a6b88}
+
+/* 沉浸式情境 */
+.hero{position:relative;overflow:hidden;border-radius:32px;padding:44px 34px;color:#fff;margin:6px 0 18px;
+background:linear-gradient(90deg,#2b3a67cc 0%,#7a4a7e66 55%,transparent 100%),url('graduation-scene.webp') center/cover;box-shadow:0 18px 44px #7a4a7e55}
+
+
+.hero .kicker{color:#ffd98a;letter-spacing:4px;font-weight:700}
+.hero h2{font-family:"Noto Serif TC","PMingLiU",serif;font-size:42px;line-height:1.35;margin:10px 0;text-shadow:0 3px 14px #0006}
+.hero p{max-width:560px;opacity:.95}
+.badges{display:flex;gap:22px;flex-wrap:wrap;margin:18px 0;font-family:"Noto Serif TC",serif}
+.badges b{font-size:30px;color:#ffd98a}
+.petal{position:fixed;top:-30px;font-size:22px;pointer-events:none;z-index:5;animation:fall linear infinite;opacity:.85}
+@keyframes fall{to{transform:translateY(110vh) rotate(320deg)}}
+.arch{border-radius:999px 999px 26px 26px;border:3px solid #ffd98a88}
+</style></head><body>
+<header><div><h1>🌸 六年級畢業時光留言牆 ✨</h1><div class="sub">老師實測版 · 感謝週 🐱</div></div>
+<div><span id="whoami">尚未登入</span> <button class="btn" id="musicBtn" style="background:#ffffff33;border:2px solid #ffd98a" onclick="toggleMusic()">♫ 播放音樂</button> <button class="btn" id="loginBtn" onclick="loginBtnClick()">登入</button></div></header>
+<nav>
+<button id="nav-home" onclick="show('home')">留言牆首頁</button>
+<button id="nav-mine" class="alt" onclick="show('mine')">我的留言</button>
+<button id="nav-capsule" class="alt" onclick="show('capsule')">我的時光膠囊</button>
+</nav>
+<main>
+<section id="home"><div class="hero"><div class="kicker">清水國小 · 畢業季 · 時光收藏</div>
+<h2>如果祝福會開花，<br>你想把哪一句話掛上樹？</h2>
+<p>走進畢業祝福樹下：寫下感謝、掛上祈願卡，再把給一年後自己的聲音，封進樹下的時光膠囊。</p>
+<div class="badges"><span><b>15</b> 個畢業班</span><span><b>4</b> 週主題</span><span><b>1</b> 年後開箱</span></div>
+<button class="btn" onclick="show('mine')">🌸 掛上我的祝福卡</button>
+<button class="btn" style="background:#ffffff33;border:2px solid #ffd98a" onclick="openGuide()">參觀指南</button></div>
+
+<div class="card blue"><b class="big" id="themeTitle">本週主題：感謝週</b><br><span id="themeDesc">謝謝陪你長大的每一個人。</span>越新的留言越上面，被按讚多的也會跑到前面唷。</div>
+<div class="card" style="text-align:center"><div id="weekTabs" class="row"></div><p id="weekNote"></p></div><div class="card"><div class="cloud" id="cloud"></div></div>
+<div class="card green" id="progress"></div><div class="card"><b class="big">🌳 班級留言樹</b><p>每片葉子是一則已派送的祝福，留言越多，樹越茂盛。</p><div id="tree" class="grid"></div></div>
+</section>
+
+<section id="mine" class="hidden">
+<div class="card" id="needLogin"><b class="big">請先按右上角「登入」</b><p>老師用單一簽入，學生點測試學生名字就可以進來。</p></div>
+<div class="card hidden" id="studentPanel"><b class="big" id="who"></b><div id="myProgress"></div>
+<p>選收件人（三欄選完就好）：</p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+<select id="selClassEl" onchange="pickClass(this.value)"></select>
+<select id="selSeatEl" onchange="pickSeat(this.value)"></select>
+<select id="selNickEl" disabled></select></div>
+<textarea id="msg" rows="3" placeholder="寫一句感謝或祝福的話…"></textarea>
+<button class="btn" onclick="sendMsg()" style="width:100%;margin-top:10px">送出留言（老師審核後派送）</button>
+<div id="sentList"></div></div>
+<div class="card hidden" id="teacherPanel"><b class="big" id="teacherWho"></b>
+<div class="blue card" id="teacherStats"></div><div id="reviewList"></div></div>
+</section>
+
+<section id="capsule" class="hidden">
+<div class="card pink"><b class="big">🎁 我的時光膠囊</b>
+<p>錄約 30 秒語音給一年後的自己。截止前可以不斷重錄，畫面保留 5 個版本，但只有一個版本可以封入時光膠囊，每個版本後面按「封入時光膠囊」擇一執行，截止前可以改選。</p>
+<div class="row"><button class="btn" style="background:#7b61c9" id="capRecBtn" onclick="toggleCapRec()">🎙️ 錄一個新版本</button></div>
+<div id="capList"></div>
+<div class="card blue" style="text-align:center"><div style="font-size:54px">⏳🎁</div><b class="big" id="countdown"></b><br>
+<button class="btn" id="openBtn" onclick="openCapsule()">🔓 開箱（隔年六月開啟）</button></div>
+</div></section>
+</main>
+
+<div id="modal"><div id="modalBox"></div></div>
+<script>
+const surnames=['王','李','陳','林','張','黃','劉','蔡','楊','許','鄭','謝','郭','洪','曾','周','吳','徐','孫','胡'];
+const given=['安','庭','哲','晴','宇','涵','翔','怡','傑','欣','豪','婷','凱','玲','宏','文','琪','恩','睿','瑜'];
+const students=[];
+// 20 位一到五年級在校生
+for(let i=0;i<20;i++){const g=(i%5)+1,c=Math.floor(i/5)+1;students.push({id:'S'+i,name:surnames[i]+'小'+given[i],cls:g+'0'+c,seat:i+1,type:'在校生'});}
+// 10 位六年級畢業生
+for(let i=0;i<10;i++){students.push({id:'G'+i,name:surnames[(i+5)%20]+'小'+given[(i+5)%20],cls:'6'+String(i+1).padStart(2,'0'),seat:1,type:'畢業生'});}
+// 15 個畢業班收件名冊（每班 3 位示範）
+const roster=[];
+for(let c=1;c<=15;c++)for(let seat=1;seat<=3;seat++){const i=(c+seat)%20;roster.push({id:'R'+c+'_'+seat,name:surnames[i]+'小'+given[i],cls:'6'+String(c).padStart(2,'0'),seat,type:'畢業生'});}
+const nick=n=>'小'+(n||'').slice(-1);
+let messages=JSON.parse(localStorage.getItem('gw_msgs2')||'null')||[
+{from:'S1',to:'R1_1',text:'謝謝你陪我練大隊接力！',likes:3,status:'approved',time:Date.now()-3600e3},
+{from:'G0',to:'R2_2',text:'祝我們國中也一起加油',likes:1,status:'approved',time:Date.now()-7200e3}];
+if(!localStorage.getItem('gw_seeded')){
+ const texts=['謝謝你陪我一起長大','祝你國中生活順順利利','記得我們一起大笑的日子','你是最棒的夥伴','希望你每天都開開心心','謝謝你曾經幫過我','畢業快樂，未來加油','願你的夢想慢慢開花','謝謝你讓教室充滿笑聲','祝福你遇到更多好朋友'];
+ students.forEach((st,i)=>{const to=roster[(i*7)%roster.length];
+  if(!messages.some(m=>m.from===st.id))messages.push({from:st.id,to:to.id,text:texts[i%texts.length],likes:i%4,status:'approved',week:(i%4)+1,time:Date.now()-i*600000});});
+ localStorage.setItem('gw_seeded','1');save();}
+messages.forEach((m,i)=>{if(!m.week)m.week=(i%4)+1;});save();
+const THEMES=[{name:'感謝週',icon:'🌸',title:'如果祝福會開花，你想把哪一句話掛上樹？',desc:'謝謝陪你長大的每一個人。'},
+{name:'回憶週',icon:'📖',title:'翻開紀念冊，哪一頁最難忘？',desc:'分享小學六年最珍貴的回憶。'},
+{name:'祝福週',icon:'🕊️',title:'把祝福摺成紙飛機，飛向未來。',desc:'送給畢業生走向國中的祝福。'},
+{name:'最後衝刺',icon:'🎓',title:'最後一週，把還沒說的話說完。',desc:'把握畢業前的最後機會。'}];
+function autoWeek(){const now=new Date();const start=new Date(now.getFullYear(),4,1);
+ const w=Math.floor((now-start)/(7*86400000))+1;return Math.min(4,Math.max(1,w));}
+let currentWeek=autoWeek(),viewWeek=currentWeek;
+let me=null,teacher=null,selClass=null,selTo=null;
+let liked=JSON.parse(localStorage.getItem('gw_liked')||'{}');
+let recAudio=null,recorder=null,recChunks=[];
+const save=()=>localStorage.setItem('gw_msgs2',JSON.stringify(messages));
+const findP=id=>students.find(x=>x.id===id)||roster.find(x=>x.id===id)||{};
+function show(id){['home','mine','capsule'].forEach(x=>{document.getElementById(x).classList.toggle('hidden',x!==id);const b=document.getElementById('nav-'+x);b.style.background=x===id?'#e75480':'#fff';b.style.color=x===id?'#fff':'#e75480';b.style.border='2px solid #e75480';});render();}
+const bgm=new Audio('graduation-bgm.mp3');
+bgm.loop=true;bgm.volume=0.7;
+function toggleMusic(){const b=document.getElementById('musicBtn');
+ if(bgm.paused){bgm.play().then(()=>b.textContent='♫ 暫停音樂').catch(()=>alert('音樂載入中，請再按一次播放唷')) ;}else{bgm.pause();b.textContent='♫ 播放音樂';}}
+function loginBtnClick(){if(me||teacher){me=null;teacher=null;document.getElementById('whoami').textContent='尚未登入';show('home');}else openLogin();}
+function syncLoginBtn(){document.getElementById('loginBtn').textContent=(me||teacher)?'登出':'登入';}
+function openGuide(){const m=document.getElementById('modal');m.style.display='flex';
+ document.getElementById('modalBox').innerHTML=`<h2>如何收藏一段時光？</h2>
+ <div class="grid"><div class="person">①<br><b>寫祝福</b><br>選一位畢業生</div>
+ <div class="person">②<br><b>老師審核</b><br>通過立即派送</div>
+ <div class="person">③<br><b>掛上樹</b><br>出現在留言牆</div>
+ <div class="person">④<br><b>封膠囊</b><br>一年後開箱</div></div>
+ <p><button class="btn" onclick="closeModal();show('mine')">開始收藏 →</button></p>`;}
+function openLogin(){
+ const m=document.getElementById('modal');m.style.display='flex';
+ document.getElementById('modalBox').innerHTML=`<h2>你是老師還是學生？</h2>
+ <div class="row"><button class="btn" onclick="teacherLogin()">👩‍🏫 老師</button>
+ <button class="btn" style="background:#7b61c9" onclick="studentKind()">🧒 學生</button></div>
+ <p><button class="btn" style="background:#999" onclick="closeModal()">取消</button></p>`;
+}
+function closeModal(){document.getElementById('modal').style.display='none';}
+function studentKind(){
+ document.getElementById('modalBox').innerHTML=`<h2>你是在校生還是畢業生？</h2>
+ <div class="row"><button class="btn" onclick="studentList('在校生')">🌱 在校生（一到五年級）</button>
+ <button class="btn" style="background:#7b61c9" onclick="studentList('畢業生')">🎓 畢業生（六年級）</button></div>
+ <p><button class="btn" style="background:#999" onclick="openLogin()">回上一步</button></p>`;
+}
+function studentList(type){
+ const list=students.filter(s=>s.type===type);
+ document.getElementById('modalBox').innerHTML=`<h2>點你的名字登入（${type}）</h2><div class="grid">`+
+ list.map(s=>`<div class="person" onclick="loginAs('${s.id}')"><b>${s.cls}${String(s.seat).padStart(2,'0')}</b><br>${nick(s.name)}</div>`).join('')+
+ `</div><p><button class="btn" style="background:#999" onclick="studentKind()">回上一步</button></p>`;
+}
+function loginAs(id){me=students.find(s=>s.id===id);teacher=null;selClass=null;selTo=null;closeModal();
+ document.getElementById('whoami').textContent=`${me.cls}${String(me.seat).padStart(2,'0')} ${nick(me.name)}（${me.type}）`;
+ show('mine');}
+function teacherLogin(){
+ const returnTo=location.origin+location.pathname;
+ const p=new URLSearchParams({'openid.ns':'http://specs.openid.net/auth/2.0','openid.mode':'checkid_setup','openid.claimed_id':'http://specs.openid.net/auth/2.0/identifier_select','openid.identity':'http://specs.openid.net/auth/2.0/identifier_select','openid.return_to':returnTo,'openid.realm':location.origin,'openid.ns.sreg':'http://openid.net/extensions/sreg/1.1','openid.sreg.required':'nickname,fullname,email,postcode,country,language,timezone'});
+ location.href='https://openid.ntpc.edu.tw/OpenId/Provider?'+p.toString();
+}
+function setWeek(w){viewWeek=w;render();}
+function render(){syncLoginBtn();
+ const th=THEMES[viewWeek-1];
+ document.querySelector('.hero h2').innerHTML=th.title;
+ document.getElementById('weekTabs').innerHTML=THEMES.map((t,i)=>`<button class="btn" style="${viewWeek===i+1?'':'background:#fff;color:#e75480;border:2px solid #ffb3d1'}" onclick="setWeek(${i+1})">${t.icon} 第${i+1}週 ${t.name}${currentWeek===i+1?'（本週）':''}</button>`).join('');
+ document.getElementById('themeTitle').textContent=(viewWeek===currentWeek?'本週主題：':'回顧主題：')+th.name;
+ document.getElementById('themeDesc').textContent=th.desc;
+ document.getElementById('weekNote').textContent=viewWeek===currentWeek?th.desc+'（本週可新增留言）':th.desc+'（回顧模式，唯讀）';
+ document.getElementById('nav-capsule').style.display=(me&&me.type==='在校生')?'none':'';
+ if(me&&me.type==='在校生'&&!document.getElementById('capsule').classList.contains('hidden'))show('mine');
+ const approved=messages.filter(m=>m.status==='approved'&&(m.week||1)===viewWeek).sort((a,b)=>(b.time-a.time)+(b.likes-a.likes)*3600e3);
+ document.getElementById('cloud').innerHTML=approved.map(m=>{const f=findP(m.from),t=findP(m.to);
+  const canLike=me&&me.type==='畢業生';const mine=me&&(liked[me.id]||[]).includes(messages.indexOf(m));
+  const left=me?5-(liked[me.id]||[]).length:0;
+  return `<div class="bubble" style="font-size:${19+m.likes*2}px">${m.text}${m.audio?`<br><audio controls src="${m.audio}" style="width:100%"></audio>`:''}<br><small>${nick(f.name)} → ${t.cls||''}${String(t.seat||'').padStart(2,'0')} ${nick(t.name)}</small><br>
+  <button class="btn" style="padding:6px 16px;font-size:17px;${(!canLike||(!mine&&left<=0))?'background:#ccc':''}" ${(!canLike||(!mine&&left<=0))?'disabled':''} onclick="likeMsg(${messages.indexOf(m)})">♥ 按讚 ${m.likes}</button>
+  <small>${!me?'畢業生登入後可按讚':me.type!=='畢業生'?'只有畢業生能按讚':mine?'再按一次取消':`本週剩 ${left} 點`}</small></div>`;}).join('')||'還沒有留言';
+ const done=students.filter(s=>s.type==='畢業生'&&new Set(messages.filter(m=>m.from===s.id&&m.status!=='returned').map(m=>m.to)).size>=3).length;
+ document.getElementById('tree').innerHTML=[...new Set(roster.map(r=>r.cls))].map(c=>{
+ const n=messages.filter(m=>m.status==='approved'&&(findP(m.to).cls===c)).length;
+ return `<div class="person"><div style="font-size:${34+Math.min(n,10)*4}px">🌳</div><b>${c} 班</b><br>${'🍃'.repeat(Math.min(n,10))||'🌱'}<br>${n} 則祝福</div>`;}).join('');
+ document.getElementById('progress').innerHTML=`<b class="big">班級合作進度</b><br>每人送滿 3 則有效留言算完成，目前完成 ${done} / 10 位畢業生（測試資料）`;
+ document.getElementById('needLogin').classList.toggle('hidden',!!(me||teacher));
+ document.getElementById('studentPanel').classList.toggle('hidden',!me);
+ document.getElementById('teacherPanel').classList.toggle('hidden',!teacher);
+ if(me){
+  document.getElementById('who').textContent=`${me.cls}${String(me.seat).padStart(2,'0')} ${nick(me.name)} 的留言`;
+  const sent=new Set(messages.filter(m=>m.from===me.id).map(m=>m.to));
+  document.getElementById('myProgress').innerHTML=`已送給 ${sent.size} 人，送滿 3 人就完成小葉子 🍃　本週按讚點數：${me.type==='畢業生'?5-(liked[me.id]||[]).length+' 點':'畢業生才有'}`;
+  const classes=[...new Set(roster.map(r=>r.cls))];
+  document.getElementById('selClassEl').innerHTML='<option value="">① 畢業班級</option>'+classes.map(c=>`<option value="${c}" ${selClass===c?'selected':''}>${c} 班</option>`).join('');
+  const list=roster.filter(r=>r.cls===selClass);
+  document.getElementById('selSeatEl').innerHTML='<option value="">② 座號</option>'+list.map(r=>`<option value="${r.id}" ${selTo===r.id?'selected':''}>${sent.has(r.id)?'💗':'🤍'} ${r.seat} 號</option>`).join('');
+  const chosen=roster.find(r=>r.id===selTo);
+  document.getElementById('selNickEl').innerHTML='<option>'+(chosen?'③ '+nick(chosen.name):'③ 小名')+'</option>';
+  document.getElementById('sentList').innerHTML='<h3>我送出的留言</h3>'+messages.filter(m=>m.from===me.id).map(m=>{const t=findP(m.to);return `<div class="bubble" style="margin:8px 0">給 ${t.cls||''}${String(t.seat||'').padStart(2,'0')} ${nick(t.name)}：${m.text} <small>（${m.status==='approved'?'已派送':m.status==='pending'?'審核中':'退回修改'}）</small></div>`;}).join('');
+ }
+ renderCapsule();
+ if(teacher){
+  const pending=messages.filter(m=>m.status==='pending');
+  document.getElementById('teacherWho').textContent=`${teacher}老師的審核工作台`;
+  document.getElementById('teacherStats').innerHTML=`待審核 ${pending.length} 則 · 老師權限：可看所有留言（實測階段）· 審核完成立即派送`;
+  document.getElementById('reviewList').innerHTML=pending.length?pending.map(m=>{const f=findP(m.from),t=findP(m.to);
+   return `<div class="card"><label style="font-size:22px"><input type="checkbox" class="approveChk" value="${messages.indexOf(m)}" style="width:26px;height:26px;vertical-align:middle"> 核可</label><br><b>留言者：${f.cls||''}${String(f.seat||'').padStart(2,'0')} ${nick(f.name)}　→　被留言者：${t.cls||''}${String(t.seat||'').padStart(2,'0')} ${nick(t.name)}</b><p>${m.text}</p>${m.audio?`<audio controls src="${m.audio}" style="width:100%"></audio>`:''}
+   <div class="row"><button class="btn" onclick="review(${messages.indexOf(m)},'approved')">通過並派送</button><button class="btn" style="background:#999" onclick="review(${messages.indexOf(m)},'returned')">退回修改</button></div></div>`;}).join(''):'<p>目前沒有待審核留言 🎉</p>';
+  if(pending.length)document.getElementById('reviewList').innerHTML+='<button class="btn" style="width:100%;font-size:24px" onclick="approveChecked()">✅ 一鍵通過已勾選</button>';
+  document.getElementById('reviewList').innerHTML+='<h3>所有留言（共 '+messages.length+' 則）</h3>'+messages.map(m=>{const f=findP(m.from),t=findP(m.to);return `<div class="bubble" style="margin:8px 0">${f.cls||''}${String(f.seat||'').padStart(2,'0')} ${nick(f.name)} → ${t.cls||''}${String(t.seat||'').padStart(2,'0')} ${nick(t.name)}：${m.text} <small>（${m.status==='approved'?'已派送':m.status==='pending'?'審核中':'退回修改'}）</small></div>`;}).join('');
+ }
+}
+function pickClass(c){selClass=c;selTo=null;render();}
+function pickSeat(id){selTo=id;render();}
+function sendMsg(){const to=selTo;const text=document.getElementById('msg').value.trim();
+ if(!to)return alert('先選班級，再選座號唷');
+ if(!text)return alert('先寫一句話唷');
+ messages=messages.filter(m=>!(m.from===me.id&&m.to===to));
+ messages.push({from:me.id,to,text:text,likes:0,status:'pending',week:currentWeek,time:Date.now()});
+ document.getElementById('msg').value='';save();render();alert('送出了，老師審核後就會派送 🌼');}
+function approveChecked(){const chks=[...document.querySelectorAll('.approveChk:checked')];
+ if(!chks.length)return alert('先勾選要核可的留言唷');
+ chks.forEach(c=>messages[+c.value].status='approved');save();render();alert('已一鍵通過 '+chks.length+' 則 🌼');}
+function review(i,st){messages[i].status=st;save();render();}
+function likeMsg(i){if(!me||me.type!=='畢業生')return;liked[me.id]=liked[me.id]||[];
+ if(liked[me.id].includes(i)){liked[me.id]=liked[me.id].filter(x=>x!==i);messages[i].likes=Math.max(0,messages[i].likes-1);}
+ else{if(liked[me.id].length>=5)return;liked[me.id].push(i);messages[i].likes++;}
+ localStorage.setItem('gw_liked',JSON.stringify(liked));save();render();}
+async function toggleRec(){
+ const btn=document.getElementById('recBtn');
+ if(recorder&&recorder.state==='recording'){recorder.stop();return;}
+ try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+ recorder=new MediaRecorder(stream);recChunks=[];
+ recorder.ondataavailable=e=>recChunks.push(e.data);
+ recorder.onstop=()=>{stream.getTracks().forEach(t=>t.stop());btn.textContent='🎙️ 重新錄音';
+  const blob=new Blob(recChunks,{type:recorder.mimeType});const r=new FileReader();
+  r.onload=()=>{recAudio=r.result;document.getElementById('recPreview').innerHTML='<p>錄好了，先聽聽看：</p><audio controls src="'+recAudio+'" style="width:100%"></audio>';};
+  r.readAsDataURL(blob);};
+ recorder.start();btn.textContent='⏹️ 錄音中…按這裡停止';
+ setTimeout(()=>{if(recorder&&recorder.state==='recording')recorder.stop();},30000);
+ }catch(e){alert('麥克風打不開，請允許瀏覽器使用麥克風唷');}
+}
+let capVersions=JSON.parse(localStorage.getItem('gw_capsule')||'{}');
+let capRecorder=null,capChunks=[];
+async function toggleCapRec(){
+ if(!me){alert('先登入學生帳號唷');openLogin();return;}
+ const btn=document.getElementById('capRecBtn');
+ if(capRecorder&&capRecorder.state==='recording'){capRecorder.stop();return;}
+ if(capVersions[me.id]&&capVersions[me.id].list.length>=5){alert('已經有 5 個版本了，請先選一個版本按「刪除」刪掉，才能錄新版本唷');return;}
+ try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+ capRecorder=new MediaRecorder(stream);capChunks=[];
+ capRecorder.ondataavailable=e=>capChunks.push(e.data);
+ capRecorder.onstop=()=>{stream.getTracks().forEach(t=>t.stop());btn.textContent='🎙️ 錄一個新版本';
+  const blob=new Blob(capChunks,{type:capRecorder.mimeType});const r=new FileReader();
+  r.onload=()=>{capVersions[me.id]=capVersions[me.id]||{list:[],sealed:-1};
+   capVersions[me.id].list.push({audio:r.result,time:new Date().toLocaleString('zh-TW')});
+   localStorage.setItem('gw_capsule',JSON.stringify(capVersions));render();};
+  r.readAsDataURL(blob);};
+ capRecorder.start();btn.textContent='⏹️ 錄音中…按這裡停止';
+ setTimeout(()=>{if(capRecorder&&capRecorder.state==='recording')capRecorder.stop();},30000);
+ }catch(e){alert('麥克風打不開，請允許瀏覽器使用麥克風唷');}
+}
+function delCap(i){if(!confirm('確定刪除版本 '+(i+1)+' 嗎？刪掉就不能復原唷'))return;
+ const d=capVersions[me.id];d.list.splice(i,1);
+ if(d.sealed===i)d.sealed=-1;else if(d.sealed>i)d.sealed--;
+ localStorage.setItem('gw_capsule',JSON.stringify(capVersions));render();}
+function sealCap(i){capVersions[me.id].sealed=i;localStorage.setItem('gw_capsule',JSON.stringify(capVersions));render();alert('封入時光膠囊了 🎁 截止前還可以改選其他版本。');}
+function openCapsule(){const d=capVersions[me&&me.id];if(!d||d.sealed<0)return alert('還沒有封入的版本唷');
+ alert('🌼 清水國小時光膠囊開啟中…（測試動畫）');new Audio(d.list[d.sealed].audio).play();}
+function renderCapsule(){
+ const el=document.getElementById('capList');if(!el)return;
+ const target=new Date(new Date().getFullYear()+1,5,1);
+ const days=Math.ceil((target-Date.now())/86400000);
+ document.getElementById('countdown').textContent=`距離開箱還有 ${days} 天`;
+ if(!me){el.innerHTML='<p>登入學生帳號後就可以錄膠囊唷。</p>';return;}
+ const d=capVersions[me.id]||{list:[],sealed:-1};
+ el.innerHTML=d.list.length?d.list.map((v,i)=>`<div class="card ${d.sealed===i?'green':''}"><b>版本 ${i+1}</b> <small>${v.time}</small>${d.sealed===i?'　🎁 已封入':''}
+ <audio controls src="${v.audio}" style="width:100%"></audio>
+ <div class="row"><button class="btn" ${d.sealed===i?'disabled style="background:#ccc"':''} onclick="sealCap(${i})">${d.sealed===i?'已封入時光膠囊':'封入時光膠囊'}</button>
+<button class="btn" style="background:#999" onclick="delCap(${i})">🗑️ 刪除這個版本</button></div></div>`).join(''):'<p>還沒有版本，按上面錄第一個吧。</p>';
+}
+const q=new URLSearchParams(location.search);
+if(q.get('openid.mode')==='id_res'){
+ teacher=q.get('openid.sreg.fullname')||'老師';
+ document.getElementById('whoami').textContent=`${teacher}老師（${q.get('openid.sreg.country')||''}）`;
+ show('mine');
+}
+for(let i=0;i<18;i++){const d=document.createElement('div');d.className='petal';d.textContent='🌸';
+ d.style.left=Math.random()*100+'vw';d.style.animationDuration=(7+Math.random()*8)+'s';
+ d.style.animationDelay=(-Math.random()*10)+'s';document.body.appendChild(d);}
+render();renderCapsule();
+</script></body></html>
