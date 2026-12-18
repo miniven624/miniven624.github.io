@@ -110,6 +110,15 @@ if(!localStorage.getItem('gw_seeded')){
  students.forEach((st,i)=>{const to=roster[(i*7)%roster.length];
   if(!messages.some(m=>m.from===st.id))messages.push({from:st.id,to:to.id,text:texts[i%texts.length],likes:i%4,status:'approved',week:(i%4)+1,time:Date.now()-i*600000});});
  localStorage.setItem('gw_seeded','1');localStorage.setItem('gw_msgs2',JSON.stringify(messages));}
+if(!localStorage.getItem('gw_seeded2')){
+ const texts2=['謝謝你陪我一起長大','祝你國中生活順順利利','記得我們一起大笑的日子','你是最棒的夥伴','希望你每天都開開心心','謝謝你曾經幫過我','畢業快樂，未來加油','願你的夢想慢慢開花','謝謝你讓教室充滿笑聲','祝福你遇到更多好朋友','謝謝你教我功課','一起打球的日子最開心'];
+ const weights=[18,15,12,10,8,14,6,16,4,9,11,13,5,7,3]; // 各班不同茂盛程度
+ weights.forEach((n,ci)=>{for(let k=0;k<n;k++){
+  const st=students[(ci*3+k)%students.length];
+  const to=roster.filter(r=>r.cls==='6'+String(ci+1).padStart(2,'0'))[k%3];
+  messages.push({from:st.id,to:to.id,text:texts2[(ci+k)%texts2.length],likes:(ci+k)%6,status:'approved',week:(k%4)+1,time:Date.now()-(ci*100+k)*60000});
+ }});
+ localStorage.setItem('gw_seeded2','1');localStorage.setItem('gw_msgs2',JSON.stringify(messages));}
 messages.forEach((m,i)=>{if(!m.week)m.week=(i%4)+1;});localStorage.setItem('gw_msgs2',JSON.stringify(messages));
 const THEMES=[{name:'感謝週',icon:'🌸',title:'如果祝福會開花，你想把哪一句話掛上樹？',desc:'謝謝陪你長大的每一個人。',img:'graduation-scene.webp'},
 {name:'回憶週',icon:'📖',title:'翻開紀念冊，哪一頁最難忘？',desc:'分享小學六年最珍貴的回憶。',img:'scene-memory.webp'},
@@ -186,7 +195,9 @@ function render(){syncLoginBtn();
  const done=students.filter(s=>s.type==='畢業生'&&new Set(messages.filter(m=>m.from===s.id&&m.status!=='returned').map(m=>m.to)).size>=3).length;
  document.getElementById('tree').innerHTML=[...new Set(roster.map(r=>r.cls))].map(c=>{
  const n=messages.filter(m=>m.status==='approved'&&(findP(m.to).cls===c)).length;
- return `<div class="person"><div style="font-size:${34+Math.min(n,10)*4}px">🌳</div><b>${c} 班</b><br>${'🍃'.repeat(Math.min(n,10))||'🌱'}<br>${n} 則祝福</div>`;}).join('');
+ const pct=Math.min(100,Math.round(n/30*100));
+ const treeIcon=n===0?'🌰':n<4?'🌱':n<9?'🌿':n<16?'🌳':n<24?'🌸🌳':'🌸🌳🌸';
+ return `<div class="person"><div style="font-size:${24+Math.min(n,30)*1.6}px">${treeIcon}</div><b>${c} 班</b><br><div style="background:#ffe0ee;border-radius:999px;height:12px;overflow:hidden"><div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#7ed491,#e75480)"></div></div>${n} 則祝福 · 茂盛度 ${pct}%</div>`;}).join('');
  document.getElementById('progress').innerHTML=`<b class="big">班級合作進度</b><br>每人送滿 3 則有效留言算完成，目前完成 ${done} / 10 位畢業生（測試資料）`;
  document.getElementById('needLogin').classList.toggle('hidden',!!(me||teacher));
  document.getElementById('studentPanel').classList.toggle('hidden',!me);
