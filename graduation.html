@@ -50,6 +50,7 @@ background:linear-gradient(90deg,#2b3a67cc 0%,#7a4a7e66 55%,transparent 100%),ur
 <button id="nav-home" onclick="show('home')">留言牆首頁</button>
 <button id="nav-mine" class="alt" onclick="show('mine')">我的留言</button>
 <button id="nav-capsule" class="alt" onclick="show('capsule')">我的時光膠囊</button>
+<button id="nav-devinfo" class="alt" style="display:none" onclick="show('devinfo')">🛠️ 系統開發資訊</button>
 </nav>
 <main>
 <section id="home"><div class="hero"><div class="kicker">清水國小 · 畢業季 · 時光收藏</div>
@@ -90,6 +91,54 @@ background:linear-gradient(90deg,#2b3a67cc 0%,#7a4a7e66 55%,transparent 100%),ur
 </main>
 
 <div id="modal"><div id="modalBox"></div></div>
+<section id="devinfo" class="hidden">
+<div class="card pink"><b class="big">🛠️ 系統開發資訊（老師專用）</b><br>這裡整理系統重要的設定與規則，方便老師了解與討論調整。</div>
+<div class="card"><b class="big">🌸 四週活動主題</b><ul>
+<li><b>第1週 感謝週</b>：謝謝陪你長大的每一個人。場景：櫻花樹下</li>
+<li><b>第2週 回憶週</b>：分享小學六年最珍貴的回憶。場景：舊教室／紀念冊</li>
+<li><b>第3週 祝福週</b>：送給畢業生走向國中的祝福。場景：放天燈／紙飛機</li>
+<li><b>第4週 最後衝刺</b>：把握畢業前，把還沒說的話說完。場景：畢業典禮舞台</li></ul>
+活動月自動停在本週主題，可點選其他週回顧；非活動月預設第1週。</div>
+<div class="card"><b class="big">💌 留言規則</b><ul>
+<li>收件人只有六年級畢業生。</li>
+<li>六年級學生可以留言給同學；一到五年級在校生可以留言給畢業生。</li>
+<li>每週不限留言次數；同一位留言者對同一位收件人只保留最新一則，新留言會覆蓋舊留言、不重複計分。</li>
+<li>選收件人三欄下拉：①畢業班級 ②座號 ③小名自動帶出確認（小名＝小＋名字最後一個字）。</li>
+<li>目前只開放文字留言；語音留言暫時取消，等老師討論後再決定是否開放。</li>
+<li>學生留言時間 22:00–07:30 暫停；老師可隨時審核。</li></ul></div>
+<div class="card"><b class="big">✅ 審核與派送</b><ul>
+<li>先審後送：老師核可後立即派送到首頁留言牆。</li>
+<li>審核畫面顯示留言者與被留言者的班級、座號、小名和內容，方便處理爭議文字。</li>
+<li>可勾選核可後一鍵通過；有問題的留言可退回修改。</li>
+<li>實測階段暫不分班，所有單一簽入成功的老師可看全部留言；正式上線老師只看自己班上的待審核留言（首次登入先確認自己帶的班級）。</li>
+<li>一到五年級留言預設由送出孩子班級導師審核（待討論確認）。</li></ul></div>
+<div class="card"><b class="big">🏠 首頁留言牆與按讚</b><ul>
+<li>首頁文字雲顯示已通過留言，越新越上面；非當天留言讚越多越上面。</li>
+<li>首頁只顯示「留言者小名 → 被留言者班級座號連寫＋小名」（例：小庭 → 60101 小安），保留私密與神秘感。</li>
+<li>只有畢業生可以按讚，每週 5 個點數；同一則不能重複點，可點自己也可點別人寫得好的；再按一次取消並退回點數。</li>
+<li>不做個人排行榜，避免變成人氣競賽。</li></ul></div>
+<div class="card"><b class="big">🌳 班級留言樹成長標準</b><br>以每班 30 則祝福為 100%（正式版可依班級人數調整）：<ul>
+<li>🌰 0 則・0%：種子</li><li>🌱 1–3 則・約 3–10%：小苗</li>
+<li>🌿 4–8 則・約 13–27%：小樹枝</li><li>🌳 9–15 則・30–50%：綠色大樹</li>
+<li>🌸 16 則以上・53% 以上：粉紅櫻花樹</li></ul>
+班級進度以「送出感謝」為核心：每位學生送滿 3 則有效留言算完成，班級進度＝完成人數比例。</div>
+<div class="card"><b class="big">🎁 時光膠囊</b><ul>
+<li>只有畢業生（和老師）看得到時光膠囊；一到五年級不顯示。</li>
+<li>錄約 30 秒語音給一年後的自己；截止前可不斷重錄，保留 5 個版本。</li>
+<li>5 個版本只能擇一「封入時光膠囊」，截止前可改選；額滿要先自己刪除一個版本才能再錄，不自動刪除。</li>
+<li>隔年六月至七月底前開啟，先播清水國小時光膠囊儀式動畫再播語音，下載包含動畫與語音。</li>
+<li>七月底後不能再打開，學校確認沒問題後會刪除。老師和管理者不能聽學生的私人膠囊。</li></ul></div>
+<div class="card"><b class="big">🔐 登入與身分</b><ul>
+<li>學生與老師都用新北市教育局 OpenID（校務行政系統帳號）單一簽入，密碼只在教育局頁面輸入，本系統不接收、不儲存密碼。</li>
+<li>身分唯一欄位用教育局識別碼；班級座號只是當下快照，畢業後換學校也不影響膠囊開啟。</li>
+<li>約 95% 學生國中留在新北市、帳號持續有效；去其他縣市的少數學生可回學校申請協助設定 PIN 開通。</li>
+<li>不蒐集身分證字號、生日、性別等不必要個資。</li></ul></div>
+<div class="card"><b class="big">🗓️ 活動時程（暫定）</b><ul>
+<li>五月開始活動；五月第一週暖身，可登入可留言但不審核不發佈（暖身留言去向待確認），第二週起審核發佈。</li>
+<li>畢業典禮約六月第二週週四或週五（確切日期待確認）。</li>
+<li>時光膠囊隔年六月至七月底開啟。</li></ul></div>
+<div class="card pink"><b class="big">⚠️ 目前是測試版</b><br>資料只存在各自瀏覽器、不跨裝置同步；測試留言與各班茂盛度是模擬資料，不是真實班級成績。正式版需要後台共享資料、伺服器驗證登入身分。</div>
+</section>
 <script>
 const surnames=['王','李','陳','林','張','黃','劉','蔡','楊','許','鄭','謝','郭','洪','曾','周','吳','徐','孫','胡'];
 const given=['安','庭','哲','晴','宇','涵','翔','怡','傑','欣','豪','婷','凱','玲','宏','文','琪','恩','睿','瑜'];
@@ -132,7 +181,7 @@ let liked=JSON.parse(localStorage.getItem('gw_liked')||'{}');
 let recAudio=null,recorder=null,recChunks=[];
 const save=()=>localStorage.setItem('gw_msgs2',JSON.stringify(messages));
 const findP=id=>students.find(x=>x.id===id)||roster.find(x=>x.id===id)||{};
-function show(id){['home','mine','capsule'].forEach(x=>{document.getElementById(x).classList.toggle('hidden',x!==id);const b=document.getElementById('nav-'+x);b.style.background=x===id?'#e75480':'#fff';b.style.color=x===id?'#fff':'#e75480';b.style.border='2px solid #e75480';});render();}
+function show(id){['home','mine','capsule','devinfo'].forEach(x=>{document.getElementById(x).classList.toggle('hidden',x!==id);const b=document.getElementById('nav-'+x);b.style.background=x===id?'#e75480':'#fff';b.style.color=x===id?'#fff':'#e75480';b.style.border='2px solid #e75480';});render();}
 const bgm=new Audio('graduation-bgm.mp3');
 bgm.loop=true;bgm.volume=0.7;
 function toggleMusic(){const b=document.getElementById('musicBtn');
@@ -184,6 +233,7 @@ function render(){syncLoginBtn();
  document.getElementById('themeDesc').textContent=th.desc;
  document.getElementById('weekNote').textContent=viewWeek===currentWeek?th.desc+'（本週可新增留言）':th.desc+'（回顧模式，唯讀）';
  document.getElementById('nav-capsule').style.display=(me&&me.type==='在校生')?'none':'';
+ document.getElementById('nav-devinfo').style.display=teacher?'':'none';
  if(me&&me.type==='在校生'&&!document.getElementById('capsule').classList.contains('hidden'))show('mine');
  const approved=messages.filter(m=>m.status==='approved'&&(m.week||1)===viewWeek).sort((a,b)=>(b.time-a.time)+(b.likes-a.likes)*3600e3);
  document.getElementById('cloud').innerHTML=approved.map(m=>{const f=findP(m.from),t=findP(m.to);
